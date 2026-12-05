@@ -1,5 +1,5 @@
 
-// Ensure production traffic always uses canonical domain student.anuradhaathukorala.site
+// Ensure production traffic always uses canonical domain student.ictacdemyanuradha.site
 if (typeof window !== 'undefined') {
   const host = window.location.hostname;
   if (host !== 'localhost' && host !== '127.0.0.1' && host !== 'student.ictacdemyanuradha.site') {
