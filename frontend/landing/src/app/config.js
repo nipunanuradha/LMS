@@ -6,11 +6,14 @@ const getAdminUrl = () => {
 
   if (typeof window !== 'undefined') {
     const { hostname, origin } = window.location;
-    if (hostname.includes('anuradhaathukorala.site') || hostname.includes('vercel.app')) {
+    if (hostname.includes('ictacdemyanuradha.site') || hostname.includes('vercel.app')) {
+      return 'https://admin.ictacdemyanuradha.site';
+    }
+    if (hostname.includes('anuradhaathukorala.site')) {
       return 'https://admin.anuradhaathukorala.site';
     }
     if (hostname !== 'localhost' && hostname !== '127.0.0.1') {
-      return origin.replace(/landing/g, 'admin').replace(/student/g, 'admin');
+      return origin.replace(/^(https?:\/\/)(www|landing|student)\./, '$1admin.');
     }
   }
   return 'http://localhost:5174';
@@ -22,11 +25,14 @@ const getStudentUrl = () => {
 
   if (typeof window !== 'undefined') {
     const { hostname, origin } = window.location;
-    if (hostname.includes('anuradhaathukorala.site') || hostname.includes('vercel.app')) {
+    if (hostname.includes('ictacdemyanuradha.site') || hostname.includes('vercel.app')) {
+      return 'https://student.ictacdemyanuradha.site';
+    }
+    if (hostname.includes('anuradhaathukorala.site')) {
       return 'https://student.anuradhaathukorala.site';
     }
     if (hostname !== 'localhost' && hostname !== '127.0.0.1') {
-      return origin.replace(/landing/g, 'student').replace(/admin/g, 'student');
+      return origin.replace(/^(https?:\/\/)(www|landing|admin)\./, '$1student.');
     }
   }
   return 'http://localhost:5173';
